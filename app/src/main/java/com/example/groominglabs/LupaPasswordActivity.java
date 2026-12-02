@@ -8,7 +8,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class LupaPasswordActivity extends AppCompatActivity {
+public class LupaPasswordActivity extends BaseActivity {
 
     EditText etEmail, etPassBaru;
     Button btnSimpan, btnKembali;

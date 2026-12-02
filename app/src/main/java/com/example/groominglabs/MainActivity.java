@@ -6,15 +6,22 @@ import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     EditText etEmail, etPassword;
-    Button btnLogin, btnQuickUser, btnQuickKasir, btnQuickAdmin;
+    Button btnLogin;
+    LinearLayout btnQuickUser, btnQuickKasir, btnQuickAdmin;
     TextView tvLupaPassword, tvDaftarAkun;
+    ImageButton btnTogglePassword;
+    boolean passwordVisible = false;
     DBConfig dbConfig;
 
     @Override
@@ -28,12 +35,25 @@ public class MainActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         tvLupaPassword = findViewById(R.id.tvLupaPassword);
         tvDaftarAkun = findViewById(R.id.tvDaftarAkun);
+        btnTogglePassword = findViewById(R.id.btnTogglePassword);
 
         btnQuickUser = findViewById(R.id.btnQuickUser);
         btnQuickKasir = findViewById(R.id.btnQuickKasir);
         btnQuickAdmin = findViewById(R.id.btnQuickAdmin);
 
         btnLogin.setOnClickListener(v -> prosesLogin());
+
+        btnTogglePassword.setOnClickListener(v -> {
+            passwordVisible = !passwordVisible;
+            if (passwordVisible) {
+                etPassword.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+                btnTogglePassword.setContentDescription("Sembunyikan kata sandi");
+            } else {
+                etPassword.setTransformationMethod(PasswordTransformationMethod.getInstance());
+                btnTogglePassword.setContentDescription("Tampilkan kata sandi");
+            }
+            etPassword.setSelection(etPassword.getText().length());
+        });
 
         // Quick Login 1-Klik
         btnQuickUser.setOnClickListener(v -> {

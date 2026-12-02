@@ -3,44 +3,107 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/navy_primary">
+    android:background="@color/navy_deep">
 
+    <!-- Subtle Barbershop photo backdrop -->
     <ImageView
-        android:id="@+id/imgLogoSplash"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
-        android:src="@drawable/logogroominglabs"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:alpha="0.22"
+        android:contentDescription="Latar belakang GroomingLabs"
+        android:scaleType="centerCrop"
+        android:src="@drawable/photo_barbershop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Dark navy gradient scrim -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_booking_hero_overlay"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Flowing blue waves at bottom -->
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_splash_wave"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardLogoSplash"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        app:cardBackgroundColor="#1AFFFFFF"
+        app:cardCornerRadius="55dp"
+        app:cardElevation="8dp"
         app:layout_constraintBottom_toTopOf="@id/tvTitleSplash"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintVertical_bias="0.42"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <ImageView
+            android:id="@+id/imgLogoSplash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Logo GroomingLabs"
+            android:scaleType="centerCrop"
+            android:src="@drawable/logogroominglabs" />
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:id="@+id/tvTitleSplash"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="18dp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.02"
         android:text="GroomingLabs"
         android:textColor="@color/white"
-        android:textSize="26sp"
-        android:textStyle="bold"
+        android:textSize="30sp"
+        android:textStyle="bold|italic"
         app:layout_constraintBottom_toTopOf="@id/tvTaglineSplash"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imgLogoSplash" />
+        app:layout_constraintTop_toBottomOf="@id/cardLogoSplash" />
 
     <TextView
         android:id="@+id/tvTaglineSplash"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Barbershop &amp; MUA Studio"
-        android:textColor="@color/gold_accent"
+        android:text="Barbershop &amp; MUA"
+        android:textColor="#60A5FA"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/tvSubTaglineSplash"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitleSplash" />
+
+    <TextView
+        android:id="@+id/tvSubTaglineSplash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="Tampil Percaya Diri\ndi Setiap Momen"
+        android:textColor="#E2ECFF"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvTitleSplash" />
+        app:layout_constraintTop_toBottomOf="@id/tvTaglineSplash" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -13,7 +13,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-public class LaporanAdminActivity extends AppCompatActivity {
+public class LaporanAdminActivity extends BaseActivity {
 
     TextView tvTotalSemua, tvRincianDivisi;
     LinearLayout llRiwayat;
@@ -129,6 +129,7 @@ public class LaporanAdminActivity extends AppCompatActivity {
             llRiwayat.addView(card);
         }
         c.close();
+        UIHelper.applyAppSkin(llRiwayat);
     }
 
     private int ambilSumKategori(SQLiteDatabase db, String kategori) {

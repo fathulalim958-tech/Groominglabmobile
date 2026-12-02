@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
-public class WalkInActivity extends AppCompatActivity {
+public class WalkInActivity extends BaseActivity {
 
     EditText etNama;
     RadioGroup rgKategori;
@@ -82,6 +82,7 @@ public class WalkInActivity extends AppCompatActivity {
             listHarga.add(harga);
         }
         c.close();
+        UIHelper.applyAppSkin(llLayanan);
     }
 
     private void hitungTotal() {

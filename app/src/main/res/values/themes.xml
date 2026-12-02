@@ -1,9 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.GroomingLabs" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/navy_primary</item>
-        <item name="colorPrimaryVariant">@color/navy_primary</item>
-        <item name="android:statusBarColor">@color/navy_primary</item>
+        <item name="colorPrimaryVariant">@color/navy_deep</item>
+        <item name="android:statusBarColor">@color/navy_deep</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorControlHighlight">#331D72E8</item>
+        <item name="android:selectableItemBackground">@drawable/bg_click_ripple</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowEnterTransition">@transition/activity_fade_in</item>
+        <item name="android:windowExitTransition">@transition/activity_fade_out</item>
     </style>
 
     <style name="Theme.GroomingLabs" parent="Base.Theme.GroomingLabs" />

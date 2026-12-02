@@ -16,7 +16,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-public class DashboardKasirActivity extends AppCompatActivity {
+public class DashboardKasirActivity extends BaseActivity {
 
     TextView tvHalo, tvRingkasan;
     Button btnLogout, btnWalkIn, btnSemua, btnBarber, btnMua;
@@ -226,6 +226,7 @@ public class DashboardKasirActivity extends AppCompatActivity {
             llDaftarAntrean.addView(card);
         }
         c.close();
+        UIHelper.applyAppSkin(llDaftarAntrean);
     }
 
     private Button buatTombolAksi(String teks, String warnaHex, boolean tombolUtama) {

@@ -16,7 +16,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-public class KelolaPenggunaActivity extends AppCompatActivity {
+public class KelolaPenggunaActivity extends BaseActivity {
 
     CardView cardFormKasir;
     EditText etNama, etEmail, etHp, etPass;
@@ -259,5 +259,6 @@ public class KelolaPenggunaActivity extends AppCompatActivity {
             llDaftarPengguna.addView(card);
         }
         c.close();
+        UIHelper.applyAppSkin(llDaftarPengguna);
     }
 }

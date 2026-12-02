@@ -9,7 +9,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-public class DashboardAdminActivity extends AppCompatActivity {
+public class DashboardAdminActivity extends BaseActivity {
 
     TextView tvHalo, tvStatOmzet, tvStatLayanan, tvStatPengguna;
     Button btnLogout;

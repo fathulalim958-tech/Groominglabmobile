@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
 
-public class KelolaJadwalActivity extends AppCompatActivity {
+public class KelolaJadwalActivity extends BaseActivity {
 
     Button btnSimpanJadwal, btnKembali;
     Button btnBukaFormLibur, btnPilihTglLibur, btnTambahLibur, btnBatalLibur;
@@ -189,6 +189,7 @@ public class KelolaJadwalActivity extends AppCompatActivity {
             count++;
         }
         c.close();
+        UIHelper.applyAppSkin(llJadwalMingguan);
     }
 
     private TextView buatKotakJam(String jamAwal) {
@@ -333,5 +334,6 @@ public class KelolaJadwalActivity extends AppCompatActivity {
             llDaftarLibur.addView(card);
         }
         c.close();
+        UIHelper.applyAppSkin(llDaftarLibur);
     }
 }

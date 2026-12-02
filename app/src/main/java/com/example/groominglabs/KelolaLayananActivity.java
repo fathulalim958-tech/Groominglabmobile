@@ -19,7 +19,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
-public class KelolaLayananActivity extends AppCompatActivity {
+public class KelolaLayananActivity extends BaseActivity {
 
     ScrollView svLayanan;
     CardView cardForm;
@@ -219,5 +219,6 @@ public class KelolaLayananActivity extends AppCompatActivity {
             llDaftarLayanan.addView(card);
         }
         c.close();
+        UIHelper.applyAppSkin(llDaftarLayanan);
     }
 }
