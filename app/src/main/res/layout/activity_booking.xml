@@ -192,30 +192,75 @@
                         android:src="@drawable/ic_chevron_down" />
                 </LinearLayout>
 
-                <!-- Pilih Jam -->
+                <!-- Pilih Sesi Jam (Grid Vertikal) -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="Pilih Jam"
+                    android:layout_marginBottom="10dp"
+                    android:text="Pilih Sesi Jam (Rentang 1 Jam)"
                     android:textColor="@color/text_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
-                <HorizontalScrollView
+                <LinearLayout
+                    android:id="@+id/llContainerJam"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:overScrollMode="never"
-                    android:scrollbars="none">
+                    android:orientation="vertical" />
 
-                    <LinearLayout
-                        android:id="@+id/llContainerJam"
+                <!-- Legend Status Slot Jam -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_notification_dot"
+                        android:backgroundTint="#10B981" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingVertical="2dp" />
-                </HorizontalScrollView>
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="Tersedia"
+                        android:textColor="@color/text_gray"
+                        android:textSize="11sp" />
+
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_notification_dot"
+                        android:backgroundTint="#EF4444" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="12dp"
+                        android:text="Penuh"
+                        android:textColor="@color/text_gray"
+                        android:textSize="11sp" />
+
+                    <View
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:background="@drawable/bg_notification_dot"
+                        android:backgroundTint="#94A3B8" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:text="Sesi jam sudah lewat"
+                        android:textColor="@color/text_gray"
+                        android:textSize="11sp" />
+                </LinearLayout>
 
                 <!-- Catatan Opsional -->
                 <EditText

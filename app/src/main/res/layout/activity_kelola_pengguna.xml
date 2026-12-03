@@ -36,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Kelola akun kasir &amp; hak diskon Member"
+                android:text="Kelola akun kasir &amp; pelanggan"
                 android:textColor="@color/gold_accent"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -190,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="10dp"
-                android:text="Daftar Akun &amp; Status Member"
+                android:text="Daftar Akun Pengguna"
                 android:textColor="@color/navy_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />

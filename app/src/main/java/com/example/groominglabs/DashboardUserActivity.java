@@ -29,7 +29,7 @@ public class DashboardUserActivity extends BaseActivity {
     ImageView imgHeaderBackdrop, ivHeaderIcon, btnSettingsHeader;
     FrameLayout headerUser, btnNotifHeader;
     LinearLayout llKonten;
-    Button btnHome, btnOrder, btnRiwayat, btnProfil;
+    TextView btnHome, btnOrder, btnRiwayat, btnProfil;
     DBConfig dbConfig;
     String namaUser = "Pelanggan Demo", emailUser = "";
     int tabAktif = 1; // 1=Home, 2=Tiket, 3=Riwayat, 4=Profil
@@ -92,9 +92,9 @@ public class DashboardUserActivity extends BaseActivity {
         }
     }
 
-    private void sorotTabAktif(Button tombolAktif) {
-        Button[] semuaTab = {btnHome, btnOrder, btnRiwayat, btnProfil};
-        for (Button b : semuaTab) {
+    private void sorotTabAktif(TextView tombolAktif) {
+        TextView[] semuaTab = {btnHome, btnOrder, btnRiwayat, btnProfil};
+        for (TextView b : semuaTab) {
             if (b == tombolAktif) {
                 b.setTextColor(Color.WHITE);
                 b.setTypeface(null, Typeface.BOLD);
@@ -275,7 +275,6 @@ public class DashboardUserActivity extends BaseActivity {
 
     private void tampilkanKartuInfoStudio() {
         String jamBuka = "09:00", jamTutup = "19:30";
-        boolean isMember = false;
 
         SQLiteDatabase db = dbConfig.getReadableDatabase();
         Cursor cJadwal = db.rawQuery("SELECT jam_buka, jam_tutup FROM tb_jadwal WHERE id_jadwal=1", null);
@@ -284,12 +283,6 @@ public class DashboardUserActivity extends BaseActivity {
             jamTutup = cJadwal.getString(1);
         }
         cJadwal.close();
-
-        Cursor cUser = db.rawQuery("SELECT is_member FROM tb_pengguna WHERE nama=?", new String[]{namaUser});
-        if (cUser.moveToFirst()) {
-            isMember = (cUser.getInt(0) == 1);
-        }
-        cUser.close();
 
         CardView cardInfo = new CardView(this);
         cardInfo.setRadius(dp(20));
@@ -317,22 +310,6 @@ public class DashboardUserActivity extends BaseActivity {
                 R.drawable.ic_clock_blue,
                 "Jam Operasional",
                 jamBuka + " – " + jamTutup + " WIB",
-                true
-        ));
-
-        View div = new View(this);
-        div.setBackgroundColor(Color.parseColor("#EDF2FA"));
-        LinearLayout.LayoutParams lpDiv = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(1));
-        lpDiv.setMargins(0, dp(10), 0, dp(10));
-        div.setLayoutParams(lpDiv);
-        box.addView(div);
-
-        // Row 2: Status Akun
-        box.addView(buatInfoRow(
-                R.drawable.ic_star_gold,
-                "Status Akun",
-                isMember ? "Member Aktif (Diskon 10% Otomatis)" : "Pelanggan Reguler",
                 false
         ));
 
@@ -786,9 +763,9 @@ public class DashboardUserActivity extends BaseActivity {
         SQLiteDatabase db = dbConfig.getReadableDatabase();
         Cursor c;
         if (!emailUser.isEmpty()) {
-            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role, is_member FROM tb_pengguna WHERE email=?", new String[]{emailUser});
+            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role FROM tb_pengguna WHERE email=?", new String[]{emailUser});
         } else {
-            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role, is_member FROM tb_pengguna WHERE nama=?", new String[]{namaUser});
+            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role FROM tb_pengguna WHERE nama=?", new String[]{namaUser});
         }
 
         if (c.moveToFirst()) {
@@ -796,7 +773,6 @@ public class DashboardUserActivity extends BaseActivity {
             String namaSaatIni = c.getString(1);
             String emailSaatIni = c.getString(2);
             String hpSaatIni = c.getString(3);
-            int isMember = c.getInt(5);
 
             if (!modeEditProfil) {
                 // 1. Profile Summary Card
@@ -827,7 +803,7 @@ public class DashboardUserActivity extends BaseActivity {
                 lpAv.setMargins(0, 0, dp(14), 0);
                 rowProf.addView(avatarCircle, lpAv);
 
-                // Name + Email + Member Badge
+                // Name + Email
                 LinearLayout colInfo = new LinearLayout(this);
                 colInfo.setOrientation(LinearLayout.VERTICAL);
                 colInfo.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -843,19 +819,8 @@ public class DashboardUserActivity extends BaseActivity {
                 tvMail.setText(emailSaatIni);
                 tvMail.setTextColor(Color.parseColor("#64748B"));
                 tvMail.setTextSize(12);
-                tvMail.setPadding(0, dp(2), 0, dp(6));
+                tvMail.setPadding(0, dp(3), 0, 0);
                 colInfo.addView(tvMail);
-
-                TextView tvMemberPill = new TextView(this);
-                tvMemberPill.setText(isMember == 1 ? "★  Member Aktif" : "Pelanggan Reguler");
-                tvMemberPill.setTextColor(Color.parseColor("#0F2B68"));
-                tvMemberPill.setTextSize(11);
-                tvMemberPill.setTypeface(null, Typeface.BOLD);
-                tvMemberPill.setBackgroundResource(R.drawable.bg_member_badge);
-                tvMemberPill.setPadding(dp(10), dp(4), dp(10), dp(4));
-                tvMemberPill.setLayoutParams(new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-                colInfo.addView(tvMemberPill);
                 rowProf.addView(colInfo);
 
                 ImageView chevProf = new ImageView(this);
@@ -869,58 +834,7 @@ public class DashboardUserActivity extends BaseActivity {
                 });
                 llKonten.addView(cardProfile);
 
-                // 2. Member Premium Gradient Banner Card
-                CardView memberCard = new CardView(this);
-                memberCard.setRadius(dp(20));
-                memberCard.setCardElevation(dp(4));
-                memberCard.setCardBackgroundColor(Color.TRANSPARENT);
-                LinearLayout.LayoutParams lpMember = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                lpMember.setMargins(0, 0, 0, dp(14));
-                memberCard.setLayoutParams(lpMember);
-
-                LinearLayout memberBox = new LinearLayout(this);
-                memberBox.setGravity(Gravity.CENTER_VERTICAL);
-                memberBox.setOrientation(LinearLayout.HORIZONTAL);
-                memberBox.setBackgroundResource(R.drawable.bg_card_member_premium);
-                memberBox.setPadding(dp(18), dp(18), dp(18), dp(18));
-
-                ImageView ivCrown = new ImageView(this);
-                ivCrown.setImageResource(R.drawable.ic_crown_gold);
-                LinearLayout.LayoutParams lpCrown = new LinearLayout.LayoutParams(dp(34), dp(34));
-                lpCrown.setMargins(0, 0, dp(14), 0);
-                memberBox.addView(ivCrown, lpCrown);
-
-                LinearLayout memberDetails = new LinearLayout(this);
-                memberDetails.setOrientation(LinearLayout.VERTICAL);
-                memberDetails.setLayoutParams(new LinearLayout.LayoutParams(
-                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-                TextView memberTitle = new TextView(this);
-                memberTitle.setText(isMember == 1 ? "Member Premium" : "Jadi Member Premium");
-                memberTitle.setTextColor(Color.WHITE);
-                memberTitle.setTextSize(15);
-                memberTitle.setTypeface(null, Typeface.BOLD);
-                memberDetails.addView(memberTitle);
-
-                TextView memberDesc = new TextView(this);
-                memberDesc.setText(isMember == 1
-                        ? "Diskon 10% untuk semua layanan"
-                        : "Aktifkan member untuk diskon 10%");
-                memberDesc.setTextColor(Color.parseColor("#D8E8FF"));
-                memberDesc.setTextSize(11);
-                memberDesc.setPadding(0, dp(3), 0, 0);
-                memberDetails.addView(memberDesc);
-                memberBox.addView(memberDetails);
-
-                ImageView ivGift = new ImageView(this);
-                ivGift.setImageResource(R.drawable.ic_gift_blue);
-                memberBox.addView(ivGift, new LinearLayout.LayoutParams(dp(38), dp(38)));
-
-                memberCard.addView(memberBox);
-                llKonten.addView(memberCard);
-
-                // 3. Menu List Card (Informasi Akun, Riwayat Transaksi, Pusat Bantuan, Tentang Aplikasi)
+                // 2. Menu List Card (Informasi Akun, Riwayat Transaksi, Pusat Bantuan, Tentang Aplikasi)
                 CardView menuCard = new CardView(this);
                 menuCard.setRadius(dp(20));
                 menuCard.setCardElevation(dp(3));

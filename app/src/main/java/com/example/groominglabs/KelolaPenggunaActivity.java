@@ -139,9 +139,9 @@ public class KelolaPenggunaActivity extends BaseActivity {
 
         Cursor c;
         if (filterRole.equals("SEMUA")) {
-            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role, is_member FROM tb_pengguna ORDER BY role ASC, id_pengguna DESC", null);
+            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role FROM tb_pengguna ORDER BY role ASC, id_pengguna DESC", null);
         } else {
-            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role, is_member FROM tb_pengguna WHERE role=? ORDER BY id_pengguna DESC",
+            c = db.rawQuery("SELECT id_pengguna, nama, email, no_hp, role FROM tb_pengguna WHERE role=? ORDER BY id_pengguna DESC",
                     new String[]{filterRole});
         }
 
@@ -155,7 +155,6 @@ public class KelolaPenggunaActivity extends BaseActivity {
             String email = c.getString(2);
             String hp = c.getString(3);
             String role = c.getString(4);
-            int isMember = c.getInt(5);
 
             CardView card = new CardView(this);
             card.setRadius(30f);
@@ -200,13 +199,8 @@ public class KelolaPenggunaActivity extends BaseActivity {
             rowTop.addView(tvRoleBadge);
             box.addView(rowTop);
 
-            String infoMember = "";
-            if ("pelanggan".equals(role)) {
-                infoMember = (isMember == 1) ? "\n⭐ Member Aktif (Diskon 10%)" : "\nStatus: Pelanggan Reguler";
-            }
-
             TextView tvInfo = new TextView(this);
-            tvInfo.setText(email + "\nHP: " + (hp != null && !hp.isEmpty() ? hp : "-") + infoMember);
+            tvInfo.setText(email + "\nHP: " + (hp != null && !hp.isEmpty() ? hp : "-"));
             tvInfo.setTextColor(Color.parseColor("#475569"));
             tvInfo.setTextSize(13);
             tvInfo.setLineSpacing(6f, 1f);
@@ -216,26 +210,6 @@ public class KelolaPenggunaActivity extends BaseActivity {
             if (!"admin".equals(role)) {
                 LinearLayout rowBtn = new LinearLayout(this);
                 rowBtn.setOrientation(LinearLayout.HORIZONTAL);
-
-                if ("pelanggan".equals(role)) {
-                    Button btnMember = new Button(this);
-                    btnMember.setText(isMember == 1 ? "Cabut Member" : "Jadikan Member");
-                    btnMember.setAllCaps(false);
-                    btnMember.setTextColor(Color.parseColor("#0F294A"));
-                    btnMember.setTypeface(null, Typeface.BOLD);
-                    btnMember.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#F59E0B")));
-                    LinearLayout.LayoutParams lpM = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.3f);
-                    lpM.setMargins(0, 0, 12, 0);
-                    btnMember.setLayoutParams(lpM);
-                    btnMember.setOnClickListener(v -> {
-                        int statusBaru = (isMember == 1) ? 0 : 1;
-                        SQLiteDatabase dbW = dbConfig.getWritableDatabase();
-                        dbW.execSQL("UPDATE tb_pengguna SET is_member=? WHERE id_pengguna=?", new Object[]{statusBaru, id});
-                        Toast.makeText(this, "Status Member diperbarui!", Toast.LENGTH_SHORT).show();
-                        muatPengguna();
-                    });
-                    rowBtn.addView(btnMember);
-                }
 
                 Button btnHapus = new Button(this);
                 btnHapus.setText("Hapus Akun");
